@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helpdesk Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">H</span>
+      <div>
+        <h1>Helpdesk Assistant</h1>
+        <p>One assistant, six departments</p>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">Departments</div>
+    <nav id="domain-list" class="domain-list">
+      <!-- populated by script.js -->
+    </nav>
+
+    <div id="examples-box" class="examples-box" hidden>
+      <div class="sidebar-section-label" id="examples-title">Try asking</div>
+      <div id="examples-list" class="examples-list"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="mono">TF-IDF · cosine similarity</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="main-header">
+      <div>
+        <h2>How can we help?</h2>
+        <p>Ask a question below — it's matched instantly against every department.</p>
+      </div>
+      <div class="threshold-chip">
+        <span class="label">match threshold</span>
+        <span class="mono">0.30</span>
+      </div>
+    </header>
+
+    <div id="chat" class="chat">
+      <div class="msg bot">
+        <div class="bubble">
+          Welcome. Ask about orders, banking, healthcare, education, travel, or IT — I'll route it to the right answer automatically.
+        </div>
+      </div>
+    </div>
+
+    <form id="chat-form" class="input-row">
+      <input id="chat-input" type="text" placeholder="Type your question…" autocomplete="off" required>
+      <button type="submit" aria-label="Send">Ask</button>
+    </form>
+  </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
